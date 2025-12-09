@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P pattern</title>
+</head>
+<body>
+    <pre id="output"></pre>
+    <script>
+        let pattern = "";
+        let output = document.getElementById("output");
+        let n = Number(prompt("Enter an odd number for the pattern size:"));
+        
+        if (n % 2 === 0 || n < 1) {
+            output.textContent = "Invalid input";
+        } else {
+            let mid = Math.floor(n / 2) + 1;
+            for (let i = 1; i <= n; i++) {
+                for (let j = 1; j <= n; j++) {
+                    
+                    if (i === 1 || i === mid || j === 1) {
+                        pattern += "* ";
+                    } else if (j === n && i <= mid) {
+                        pattern += "* ";
+                    } else {
+                        pattern += "  ";
+                    }
+                }
+                pattern += "\n";
+            }
+            output.textContent = pattern;
+        }
+    </script>
+</body>
+</html>

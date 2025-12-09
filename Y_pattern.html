@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Y pattern</title>
+</head>
+<body>
+    <pre id="output"></pre>
+    <script>
+        let pattern = "";
+        let output = document.getElementById("output");
+        let n = Number(prompt("Enter the size of pattern (odd number):"));
+
+        if (n % 2 === 0 || n < 1) {
+            output.textContent = "Invalid input";
+        } else {
+
+            let left = 1;
+            let right = n;
+            let mid = Math.floor(n / 2) + 1;
+
+            for (let i = 1; i <= n; i++) {
+
+                for (let j = 1; j <= n; j++) {
+
+                    // Upper half → two diagonals
+                    if (i <= mid && (j === left || j === right)) {
+                        pattern += "* ";
+                    }
+                    // Lower half → single center line
+                    else if (i > mid && j === mid) {
+                        pattern += "* ";
+                    }
+                    else {
+                        pattern += "  ";
+                    }
+                }
+
+                // Move diagonals inward until mid row
+                if (i < mid) {
+                    left++;
+                    right--;
+                }
+
+                pattern += "\n";
+            }
+
+            output.textContent = pattern;
+        }
+    </script>
+</body>
+</html>

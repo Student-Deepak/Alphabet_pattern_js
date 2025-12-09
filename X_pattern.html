@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X pattern</title>
+</head>
+<body>
+    <pre id="output"></pre>
+    <script>
+        let pattern = "";
+        let output = document.getElementById("output");
+        let n = Number(prompt("Enter the size of pattern"));
+
+        if ( n < 1) {
+            output.textContent = "Invalid input";
+        } else {
+
+            let left = 1;
+            let right = n;
+
+            for (let i = 1; i <= n; i++) {
+
+                for (let j = 1; j <= n; j++) {
+
+                    if (j === left || j === right) {
+                        pattern += "* ";
+                    } else {
+                        pattern += "  ";
+                    }
+                }
+
+                left++;
+                right--;
+                pattern += "\n";
+            }
+
+            output.textContent = pattern;
+        }
+    </script>
+</body>
+</html>
